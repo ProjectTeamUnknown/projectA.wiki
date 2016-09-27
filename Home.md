@@ -1,1 +1,1 @@
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScuoGrp2ynsEvpSvMKBcx_ltN_JGb0hTS6xIm_jhBMiEP-2wQ/viewform?embedded=true" width="760" height="500" frameborder="0" marginheight="0" marginwidth="0">로드 중...</iframe>
+https://docs.google.com/forms/d/e/1FAIpQLScuoGrp2ynsEvpSvMKBcx_ltN_JGb0hTS6xIm_jhBMiEP-2wQ/viewform
