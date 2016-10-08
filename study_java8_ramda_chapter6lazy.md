@@ -45,3 +45,14 @@ public class Holder {
 }
 ````
 # lazy evaluation
+
+java를 비롯한 거의 대부분의 언어는 short-circuit이 이미 구현되어 있음
+
+short-circuit이란, 논리연산 - a||b - 시, a가 이미 true라면 b를 평가하지 않는다는 것을 의미함
+
+하지만 a(param)||b(parma) 형태의 논리연산을 할 때 a와 b메서드는 인자 param에 대한 코드를 eager하게 수행함
+
+즉, a(param)이 true일 때, b(param)의 리턴값을 평가하지는 않지만, 리턴값을 산출하기 위한 코드는 이미 수행되었음을 의미한다.
+
+따라서, 함수형 프로그래밍을 통해 b(param)에 대한 결과값이 필요없다면 b메서드도 수행되지 않도록 함, 이것이 함수형 프로그래밍을 이용한 lazy evaluation이다.
+
