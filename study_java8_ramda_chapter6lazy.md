@@ -31,6 +31,12 @@ public class Holder {
 
         }
 
+        //createAndCacheHeavy 부분의 실제 시작부분이라고 생각하면 됨
+        //멤버변수로 선언된 heavy라는 함수가 heavyfactory를 객체로 생성하는 것인지 체크
+        //객체로 생성하기 전이라면 객체를 생성한다.
+        //즉, 객체를 생성하는 이부분이 synchronized되는 것임
+        //따라서 객체생성이 lazye된다는 내용은 supplier로 선언된 heavy의 객체에 접근하는 순간
+        //생성됨을 의미한다.
         if(!HeavyFactory.class.isInstance(heavy)){
             heavy = new HeavyFactory();
         }
