@@ -109,7 +109,18 @@ public class LazyStreams {
 }
 ```` 
 # 무한스트림
-''''JAVA
+
+무한스트림이란 뜻은 결국 끝나는 지점이 정의되어 있지 않는 수열을 의미한다.
+
+컴퓨터에서는 끝나지 않는 수열을 계산하기 위해서는 처음부터 계산해서 계속 생성하는 방법이 있을 것이다.
+
+하지만 무한을 리턴 받는 것은 불가능하다 - 무한하게 받는다면 받는 것보다는 무한루프를 돌면서 계산하는 기계가 나을 수도 있겠다.... -, 따라서 무한스트림에서 개발자 혹은 프로세스가 필요로 하는 특정 부분을 받음으로써 해결한다.
+
+여기서 lazy하다는 것은 필요한 부분을 명시함으로써 처음부터 계산을 하지 않아도 되는 것을 의미한다.
+
+그 얘기다.
+
+````JAVA
 package com.study.java.ramda.chapther6;
 
 /**
@@ -128,13 +139,15 @@ public class Primes {
                         .noneMatch(divisor -> number % divisor == 0);
     }
 
+    //소수를 구하기 위해 꼬리재귀호출하는 메소드이다.
     private static int primeAfter(final int number) {
         if(isPrime(number + 1))
             return number + 1;
         else
-            return primeAfter(number + 1);
+            return primeAfter(number + 1); // 꼬리재귀
     }
 
+    // 특정부분을 seed넘버(fromNumber)와 갯수로 정의한다.
     public static List<Integer> primes(final int fromNumber, final int count) {
         return Stream.iterate(primeAfter(fromNumber - 1), Primes::primeAfter)
                 .limit(count)
@@ -149,4 +162,4 @@ public class Primes {
     }
 
 }
-''''
+````
