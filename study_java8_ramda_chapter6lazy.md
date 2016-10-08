@@ -5,7 +5,7 @@ lazy : 코드가 호출되는 순간이 아닌 해당 코드가 필요한 순간
 
 # lazy 객체생성
 
-````
+````JAVA
 public class Holder {
 
     //1. 객체를 supplier 함수로 선언하여 생성에 대한 것을 함수로 위임한다.
@@ -50,9 +50,61 @@ java를 비롯한 거의 대부분의 언어는 short-circuit이 이미 구현�
 
 short-circuit이란, 논리연산 - a||b - 시, a가 이미 true라면 b를 평가하지 않는다는 것을 의미함
 
-하지만 a(param)||b(parma) 형태의 논리연산을 할 때 a와 b메서드는 인자 param에 대한 코드를 eager하게 수행함
+하지만 a(param)||b(param) 형태의 논리연산을 할 때 a와 b메서드는 인자 param에 대한 코드를 eager하게 수행함
 
 즉, a(param)이 true일 때, b(param)의 리턴값을 평가하지는 않지만, 리턴값을 산출하기 위한 코드는 이미 수행되었음을 의미한다.
 
 따라서, 함수형 프로그래밍을 통해 b(param)에 대한 결과값이 필요없다면 b메서드도 수행되지 않도록 함, 이것이 함수형 프로그래밍을 이용한 lazy evaluation이다.
 
+# 스트림 레이지
+
+스트림 연산의 레이지는 두가지를 의미한다.
+
+첫째, 종단연산이 만족되면 스트림의 끝까지 연산하지 않는다.
+
+둘째, 종단연산이 수행되기 전까지 중간연산을 최소한만 수행된다.
+
+````JAVA
+package com.study.java.ramda.chapther6;
+
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * Created by dsboo on 16. 10. 8.
+ */
+public class LazyStreams {
+
+    private static int length(final String name){
+        System.out.println("getter length for " + name);
+        return name.length();
+    }
+
+    private static String toUpper(final String name){
+        System.out.println("converting to uppercase " + name);
+        return name.toUpperCase();
+    }
+
+    public static void main(String[] args){
+        List<String> names = Arrays.asList("Brad", "Kate", "Boo", "Jack", "MON");
+
+        //길이가 3인 스트링을 찾아 종단연산인 findFirst를 만족하면 Boo 이하의 데이터에 대해서는 코드가 수행되지 않는다.
+        //앞의 정의의 첫번째에 해당한다.
+        final String firstNameWith3Letters = names.stream().filter(name -> length(name) == 3)
+                .map(name -> toUpper(name))
+                .findFirst()
+                .get();
+
+        System.out.println(firstNameWith3Letters);
+
+        //아래의 코드에서는 종단연산인 findFirst()가 불리기 전까지 filter와 map연산이 수행되지 않는다.
+        //앞의 정의의 두번째에 해당한다.
+        Stream<String> stream= names.stream().filter(name -> length(name) == 3)
+                .map(name -> toUpper(name));
+
+        System.out.println("Bulla Bulla");
+
+        final String firstNameWith3Letters = stream.findFirst().get();
+    }
+}
+```` 
